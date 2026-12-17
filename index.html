@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Бумага или экран? — исследование Стасюк Екатерины Александровны</title>
+<style>
+:root{
+ --bg:#f4f6fa;--surface:#ffffff;--surface-soft:#f8fafc;
+ --ink:#253247;--muted:#66758a;--navy:#101d33;--navy-2:#1b3150;
+ --line:#e1e7ef;--teal:#20b7a5;--teal-soft:#e5f7f3;
+ --coral:#f17b68;--coral-soft:#fff0ec;--amber:#e8b65f;
+ --amber-soft:#fff7e8;--violet:#7772b8;--violet-soft:#f0effb;
+ --green:#668d71;--green-soft:#edf5ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:16px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+ -webkit-font-smoothing:antialiased
+}
+a{color:inherit}
+.site-header{
+ position:sticky;top:0;z-index:50;background:rgba(16,29,51,.96);
+ border-bottom:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px)
+}
+.nav-shell{
+ max-width:1240px;margin:auto;padding:0 28px;min-height:76px;
+ display:flex;align-items:center;justify-content:space-between;gap:26px
+}
+.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;flex:none}
+.brand-mark{
+ width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#43d4bf,#16a998);
+ color:#10253b;display:grid;place-items:center;font:800 19px/1 Georgia,serif;
+ box-shadow:0 5px 16px rgba(32,183,165,.23)
+}
+.brand b{display:block;font:750 11px/1.2 Inter,Arial,sans-serif;letter-spacing:.16em}
+.brand small{display:block;margin-top:5px;color:#aab8ca;font:9px/1.2 Arial,sans-serif;letter-spacing:.14em}
+.site-header nav{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none}
+.site-header nav::-webkit-scrollbar{display:none}
+.site-header nav a{
+ white-space:nowrap;color:#c9d4e2;text-decoration:none;
+ border-radius:999px;padding:9px 11px;font:12px/1.2 Arial,sans-serif;
+ transition:background .2s,color .2s
+}
+.site-header nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+main{max-width:1240px;margin:auto;padding:0 28px}
+.hero-cover{
+ position:relative;overflow:hidden;margin:28px 0 0;padding:42px 46px 38px;
+ border-radius:28px;background:
+ radial-gradient(circle at 85% 12%,rgba(32,183,165,.18),transparent 30%),
+ radial-gradient(circle at 4% 95%,rgba(241,123,104,.14),transparent 27%),
+ linear-gradient(132deg,#101d33 0%,#1a3150 64%,#203a58 100%);
+ color:#fff;box-shadow:0 22px 60px rgba(16,29,51,.18)
+}
+.hero-cover:before{
+ content:"";position:absolute;width:480px;height:480px;right:-170px;top:-270px;
+ border:1px solid rgba(116,214,199,.22);border-radius:50%;
+ box-shadow:0 0 0 38px rgba(116,214,199,.035),0 0 0 78px rgba(116,214,199,.025)
+}
+.hero-cover:after{
+ content:"";position:absolute;width:260px;height:260px;left:-140px;bottom:-190px;
+ background:rgba(241,123,104,.12);border-radius:50%;filter:blur(3px)
+}
+.hero-cover>*{position:relative;z-index:1}
+.hero-top{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+.hero-art{height:275px;position:relative;display:flex;align-items:center;justify-content:center;transform:none}
+.book-shadow{
+ position:absolute;width:78%;height:72%;background:#cbbd9f;transform:rotate(-4deg);
+ box-shadow:0 18px 30px rgba(0,0,0,.24);border-radius:4px
+}
+.book-page{
+ position:relative;width:38%;height:73%;background:linear-gradient(120deg,#f7f0df,#fffdf5);
+ border:1px solid #d6cbb8;box-shadow:0 5px 12px rgba(0,0,0,.12);
+ padding:26px 15px;display:flex;flex-direction:column;gap:14px
+}
+.page-left{transform:perspective(500px) rotateY(12deg) rotate(-1deg);transform-origin:right center}
+.page-right{transform:perspective(500px) rotateY(-12deg) rotate(1deg);transform-origin:left center}
+.book-page span{height:3px;background:#aab1a9;opacity:.72;width:88%}
+.book-page span:nth-child(2){width:70%}.book-page span:nth-child(3){width:82%}.book-page span:nth-child(4){width:55%}
+.screen-card{
+ position:absolute;right:3%;bottom:1%;width:26%;height:39%;background:#d6eeeb;
+ border:6px solid #52677b;border-radius:10px;transform:rotate(5deg);
+ box-shadow:0 14px 22px rgba(0,0,0,.28);padding:12px 9px
+}
+.screen-line{height:3px;background:#5da99e;margin:6px 0;width:90%}
+.screen-line.short{width:55%}
+.screen-dot{width:24px;height:24px;background:var(--coral);border-radius:50%;margin:12px auto 0}
+.hero-intro{max-width:500px;padding:12px 0}
+.hero-intro .eyebrow,.hero-title .eyebrow,.hero-description .eyebrow{
+ display:inline-flex;align-items:center;gap:8px;color:#83dfd2;
+ font:750 10px/1.2 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase
+}
+.hero-intro .eyebrow:before,.hero-title .eyebrow:before,.hero-description .eyebrow:before{
+ content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)
+}
+.hero-intro h2{font:600 28px/1.2 Inter,Arial,sans-serif;color:#fff;margin:15px 0}
+.hero-intro p{font:14px/1.8 Arial,sans-serif;color:#cbd6e3}
+.hero-question{
+ border:1px solid rgba(255,255,255,.16);border-left:3px solid var(--coral);
+ background:rgba(255,255,255,.075);padding:17px 19px;margin-top:21px;border-radius:0 13px 13px 0
+}
+.hero-question span{color:#ffb6a8;font:750 10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.hero-question p{margin:8px 0 0;color:#fff;font:15px/1.65 Georgia,serif}
+.hero-bottom{
+ border-top:1px solid rgba(255,255,255,.16);margin-top:33px;padding-top:27px;
+ display:grid;grid-template-columns:1fr .8fr;gap:48px;align-items:end
+}
+.hero-title .eyebrow{color:var(--amber)}
+.hero-title .eyebrow:before{background:var(--amber)}
+.hero-title h1{
+ font:800 clamp(52px,7vw,88px)/.9 Inter,Arial,sans-serif;letter-spacing:-.065em;
+ color:#fff;margin:14px 0 12px;text-transform:uppercase
+}
+.hero-subtitle{font:17px/1.5 Georgia,serif;color:#a9dfd7;margin:0}
+.hero-description{max-width:420px;padding-bottom:5px}
+.hero-description p{font:13px/1.8 Arial,sans-serif;color:#cbd6e3;margin:0 0 18px}
+.hero-link{
+ display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;
+ font:750 11px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+ border-bottom:1px solid var(--teal);padding-bottom:8px
+}
+.hero-link span{color:var(--amber);font-size:18px}
+.topic-ribbon{
+ display:flex;align-items:center;justify-content:center;gap:18px;padding:17px 10px 24px;
+ color:#78869a;font:750 9px Arial,sans-serif;letter-spacing:.2em
+}
+.topic-ribbon i{width:5px;height:5px;border-radius:50%;background:var(--coral)}
+.article-section{
+ padding:40px 38px;margin:0 0 18px;background:var(--surface);
+ border:1px solid var(--line);border-radius:22px;
+ box-shadow:0 9px 28px rgba(30,48,74,.045)
+}
+.split-section{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(0,1.55fr);gap:46px;align-items:start}
+.section-intro{position:relative;padding-top:5px}
+.section-intro h2{
+ margin:0;color:var(--navy);font:700 clamp(25px,3vw,34px)/1.17 Inter,Arial,sans-serif;
+ letter-spacing:-.045em
+}
+.article-section[data-chapter] .section-intro:after{
+ content:attr(data-chapter);display:grid;place-items:center;margin-top:25px;
+ width:44px;height:44px;border-radius:14px;background:var(--teal-soft);color:#24786e;
+ font:800 13px Arial,sans-serif;letter-spacing:.04em
+}
+.eyebrow{
+ display:inline-flex;margin:0 0 14px;padding:7px 10px;border-radius:6px;
+ color:#286f66;background:var(--teal-soft);
+ font:800 9px/1.2 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase
+}
+.section-content{min-width:0}
+.section-content p{margin:0 0 16px;color:#354357;font:14px/1.85 Arial,sans-serif}
+.section-content .lead{font:18px/1.65 Georgia,serif;color:#607187;margin-bottom:19px}
+.section-content strong{color:#1f334c}
+.example{
+ background:var(--amber-soft);border:1px solid #f0dfb8;border-left:4px solid var(--amber);
+ padding:18px 21px;margin:20px 0;border-radius:0 13px 13px 0;color:#4a3e2e;font:13px/1.8 Arial,sans-serif
+}
+.note{
+ background:var(--teal-soft);border:1px solid #cce8e2;border-left:4px solid var(--teal);
+ padding:18px 21px;margin:21px 0;border-radius:0 13px 13px 0;color:#285d57;font:13px/1.8 Arial,sans-serif
+}
+.note strong{color:#1d514a}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.card{background:#f7f9fc;border:1px solid #e0e7f0;border-radius:15px;padding:21px}
+.card h3{margin:0 0 10px;color:var(--navy);font:700 18px Inter,Arial,sans-serif}
+.card p{margin:0;color:#405067}
+.paper{background:#fff5e8;border-color:#efdfc9}
+.screen{background:#eaf4f5;border-color:#d0e4e6}
+.glossary{background:var(--violet-soft);border:1px solid #ddd7f0;border-radius:15px;padding:21px 23px;margin:22px 0}
+.glossary h3{margin:0 0 14px;color:#625c87;font:700 18px Inter,Arial,sans-serif}
+.glossary dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+.glossary dl div{border-top:1px solid #d3cce9;padding-top:10px}
+.glossary dt{font:750 12px Arial,sans-serif;color:#625c87;margin-bottom:5px}
+.glossary dd{margin:0;color:#46435b;font:12px/1.7 Arial,sans-serif}
+.feature-section{background:var(--green-soft);border-color:#dbe7db}
+.feature-section .eyebrow{background:#dceade;color:#44684a}
+.feature-section .section-intro h2{color:#294c35}
+.feature-section .section-intro:after{background:#dceade;color:#436b4b}
+.feature-section .section-content p{color:#35483a}
+.conclusion-section{background:linear-gradient(135deg,#14243d,#1c3b55);color:#fff;border-color:#172b44}
+.conclusion-section .eyebrow{background:rgba(47,182,165,.16);color:#8fe0d5}
+.conclusion-section .section-intro h2{color:#fff}
+.conclusion-section .section-intro:after{background:rgba(240,120,98,.18);color:#ffb6a8}
+.conclusion-section .section-content p{color:#e0e8f0}
+.conclusion-section .section-content strong{color:#fff}
+.conclusion-section .quote{font:650 21px/1.5 Georgia,serif;color:#ffd2a2;border-left:3px solid var(--coral);padding:8px 0 8px 20px;margin:25px 0}
+.feature-section .example{background:#fff9ed}
+#comparison .section-intro:after{background:#fce8e2;color:#a74c3d}
+#comparison .scheme{background:linear-gradient(130deg,#dff3ef,#fff1e9);border:1px solid #cce3dc;color:#243f45;padding:26px;border-radius:17px;margin:25px 0;text-align:center}
+.scheme strong{font:700 22px/1.35 Inter,Arial,sans-serif;color:#1c4545}
+.scheme-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:20px}
+.scheme-item{background:#fff;border:1px solid #cbded8;border-radius:13px;padding:18px 14px;color:#34484a;font:13px/1.7 Arial,sans-serif}
+.scheme-item b{display:block;color:#2d5a50;font:800 11px Arial,sans-serif;letter-spacing:.1em;margin-bottom:8px}
+.scheme .plus{font:800 23px Arial,sans-serif;color:#e07861;align-self:center}
+.scheme small{display:block;color:#5e7471;font:10px/1.6 Arial,sans-serif;margin-top:15px}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid #dce4ee;border-radius:15px;margin:22px 0}
+table{border-collapse:collapse;width:100%;min-width:630px;font:12px/1.7 Arial,sans-serif}
+th,td{text-align:left;padding:14px 15px;border-bottom:1px solid #e5eaf0;vertical-align:top}
+th{background:#1d3552;color:#fff;font-weight:800;font-size:11px;letter-spacing:.05em}
+td{color:#354357}
+td:first-child{font-weight:800;color:#1f4059;background:#f0f5f9}
+tr:last-child td{border-bottom:0}
+.quote{font:650 21px/1.5 Georgia,serif;color:#a34d3e;border-left:3px solid var(--coral);padding:8px 0 8px 20px;margin:25px 0}
+.sources-section{background:#fffaf0;border-color:#ede1c8}
+.sources-section .eyebrow{background:#fff0d4;color:#876128}
+.sources-section .section-intro:after{background:#fff0d4;color:#876128}
+.sources-section .section-content p{color:#514632}
+.sources ol{padding-left:22px;margin-top:0}
+.sources li{margin:0 0 15px;padding-left:4px;color:#4a463d;font:12px/1.75 Arial,sans-serif}
+.sources a{color:#286b75;text-decoration:underline;text-underline-offset:3px}
+.sources a:hover{color:#174b52}
+.sources small{color:#6b6253;line-height:1.7}
+.author-section{background:#f7eeee;border-color:#ebd9d7}
+.author-section .eyebrow{background:#f3dfdc;color:#975f59}
+.author-section .section-intro:after{background:#f3dfdc;color:#975f59}
+.author-section .section-content p{color:#463936}
+.author{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid #eadbd7;border-radius:16px;padding:21px;margin:0 0 20px}
+.author-mark{width:120px;height:120px;border-radius:14px;object-fit:contain;display:block;flex:none;background:#fff;border:1px solid #eadbd7;padding:5px}
+.author h3{margin:0;color:#4b3634;font:700 18px Inter,Arial,sans-serif}
+.author p{margin:5px 0 0;font:12px/1.65 Arial,sans-serif;color:#705f5b}
+.site-footer{
+ position:relative;left:50%;width:100vw;transform:translateX(-50%);margin:28px 0 0;
+ padding:25px max(28px,calc((100vw - 1160px)/2));background:var(--navy);
+ color:#b8c5d5;font:10px/1.6 Arial,sans-serif;letter-spacing:.08em
+}
+@media(max-width:900px){
+ .nav-shell{align-items:flex-start;flex-direction:column;padding:14px 20px;gap:12px}
+ .site-header nav{width:100%;gap:8px;padding-bottom:3px}
+ .site-header nav a{font-size:11px;padding:8px}
+ main{padding:0 18px}
+ .hero-cover{padding:30px 26px;border-radius:20px}
+ .hero-top{gap:25px}
+ .split-section{grid-template-columns:1fr;gap:19px}
+ .section-intro{display:grid;grid-template-columns:1fr auto;align-items:start;gap:10px}
+ .section-intro h2{grid-column:1;max-width:700px}
+ .article-section[data-chapter] .section-intro:after{grid-column:2;grid-row:1/3;margin:0}
+ .article-section{padding:29px 25px}
+ .site-footer{padding:24px 18px}
+}
+@media(max-width:620px){
+ body{font-size:15px}
+ .nav-shell{padding:13px 15px}
+ .brand-mark{width:34px;height:34px}
+ main{padding:0 12px}
+ .hero-cover{margin:15px 0 0;padding:20px 17px 23px}
+ .hero-top{grid-template-columns:1fr;gap:9px}
+ .hero-art{height:178px;max-width:430px;margin:auto;width:100%}
+ .hero-intro{padding:5px 0 0}
+ .hero-intro h2{font-size:23px}
+ .hero-intro p{font-size:13px}
+ .hero-question p{font-size:14px}
+ .hero-bottom{grid-template-columns:1fr;gap:17px;margin-top:22px;padding-top:19px}
+ .hero-title h1{font-size:59px}
+ .hero-description p{font-size:13px}
+ .topic-ribbon{gap:9px;flex-wrap:wrap;font-size:8px;padding:14px 0 17px}
+ .article-section{padding:23px 17px;margin-bottom:13px;border-radius:16px}
+ .section-intro{grid-template-columns:1fr auto;gap:8px}
+ .section-intro h2{font-size:25px}
+ .article-section[data-chapter] .section-intro:after{width:36px;height:36px;font-size:12px;border-radius:11px}
+ .section-content p{font-size:13px}
+ .section-content .lead{font-size:16px}
+ .cols{grid-template-columns:1fr}
+ .glossary dl{grid-template-columns:1fr}
+ .scheme-grid{grid-template-columns:1fr}
+ .scheme .plus{line-height:1}
+ .author{align-items:flex-start;gap:13px;padding:14px}
+ .author-mark{width:82px;height:82px}
+ .author h3{font-size:16px}
+ .site-footer{padding:22px 14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+ .site-header{position:static;background:#fff}
+ .site-header nav{display:none}
+ body{background:#fff}
+ .hero-cover,.conclusion-section{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .article-section{break-inside:avoid;box-shadow:none}
+}
+
+
+/* Readability refinement: slightly larger type and clearer paragraph rhythm */
+body{font-size:17px;line-height:1.82}
+.section-content p{
+ font-size:15.5px;
+ line-height:1.9;
+ margin:0 0 20px;
+ max-width:76ch;
+}
+.section-content .lead{font-size:19px;line-height:1.75;margin-bottom:22px}
+.section-content p:last-child{margin-bottom:0}
+.section-content .example,
+.section-content .note{font-size:14.5px;line-height:1.85;padding:20px 23px;margin:23px 0}
+.card p{font-size:14.5px;line-height:1.8}
+.glossary dd{font-size:13.5px;line-height:1.75}
+.glossary dt{font-size:13.5px}
+.sources li{font-size:13.5px;line-height:1.8;margin-bottom:18px}
+.sources small{font-size:12.5px;line-height:1.75}
+table{font-size:13.5px;line-height:1.75}
+th,td{padding:15px 16px}
+.hero-intro p{font-size:14.5px;line-height:1.85}
+.hero-question p{font-size:15.5px;line-height:1.75}
+.hero-description p{font-size:14px;line-height:1.85}
+@media(max-width:620px){
+ body{font-size:16px;line-height:1.8}
+ .section-content p{font-size:15px;line-height:1.85;margin-bottom:17px}
+ .section-content .lead{font-size:17px}
+ .section-content .example,.section-content .note{font-size:14px;padding:17px 18px}
+ .sources li{font-size:13px}
+}
+</style>
+<meta content="Исследование Екатерины Стасюк Александровны о том, как бумажные и электронные учебники помогают обучаться." name="description"/></head>
+<body>
+<header class="site-header">
+<div class="nav-shell">
+<a aria-label="На главную" class="brand" href="#home">
+<span class="brand-mark">Ч</span>
+<span><b>ПОЛЕ ЗНАНИЙ</b><small>ИССЛЕДОВАНИЕ · ОБРАЗОВАНИЕ</small></span>
+</a>
+<nav aria-label="Основная навигация">
+<a href="#home">Главная</a>
+<a href="#research">Исследование</a>
+<a href="#focus">Концентрация</a>
+<a href="#evidence">Научные данные</a>
+<a href="#language">Иностранные языки</a>
+<a href="#comparison">Сравнение</a>
+<a href="#sources">Источники</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="hero hero-cover" id="home">
+<div class="hero-top">
+<div aria-label="Иллюстрация открытой книги и цифрового экрана" class="hero-art">
+<div class="book-shadow"></div>
+<div class="book-page page-left"><span></span><span></span><span></span><span></span></div>
+<div class="book-page page-right"><span></span><span></span><span></span><span></span></div>
+<div class="screen-card"><div class="screen-line"></div><div class="screen-line short"></div><div class="screen-dot"></div></div>
+</div>
+<div class="hero-intro">
+<div class="eyebrow">Исследовательский вопрос</div>
+<h2>Какой формат учебной литературы эффективнее — традиционный бумажный или современный электронный?</h2>
+<p>Бумажная книга и электронный экран предлагают разные способы работы с информацией. В этом исследовании сравниваются их возможности, ограничения и влияние на учебные привычки.</p>
+<div class="hero-question"><span>Главный вопрос</span><p>Как формат чтения влияет на обучение?</p></div>
+</div>
+</div>
+<div class="hero-bottom">
+<div class="hero-title">
+<div class="eyebrow">Технологии в образовании</div>
+<h1>Бумага<br/>или экран?</h1>
+<p class="hero-subtitle">Какой учебник помогает учиться эффективнее</p>
+</div>
+<div class="hero-description">
+<div class="eyebrow">О проекте</div>
+<p>Сайт создан как учебная исследовательская работа для школьников, студентов, преподавателей и всех, кто выбирает материалы для обучения.</p>
+<a aria-label="Перейти к исследовательским разделам" class="hero-link" href="#research">Перейти к исследованию <span>↗</span></a>
+</div>
+</div>
+</div><div aria-label="Ключевые темы исследования" class="topic-ribbon">
+<span>ЧТЕНИЕ</span><i></i><span>ВНИМАНИЕ</span><i></i><span>ТЕХНОЛОГИИ</span><i></i><span>ОБУЧЕНИЕ</span>
+</div>
+<section class="article-section split-section" data-chapter="01" id="research"><div class="section-intro" data-chapter="01"><div class="eyebrow">Раздел 01 · Чтение и понимание</div><h2>Почему один и тот же текст может читаться по-разному?</h2></div><div class="section-content"><p class="lead">Бумажная книга и электронный экран передают слова, но условия чтения у них отличаются.</p><p>Когда человек читает бумажный учебник, он видит страницы целиком, может легко вернуться к предыдущему абзацу, сделать пометку на полях или подчеркнуть важное.</p><p>У книги есть постоянное физическое расположение материала: читатель помнит, например, что нужное определение находилось в верхней части правой страницы. Такая ориентировка иногда помогает возвращаться к информации.</p><p>Электронный учебник предлагает другие возможности. В нём можно искать слово по всему документу, быстро открывать ссылки, менять размер шрифта и хранить много книг на одном устройстве. Это особенно удобно, когда нужно найти конкретное понятие или сравнить несколько источников.</p><p>Исследования не дают простого ответа, что один носитель всегда лучше другого. Метаанализ 2024 года, объединивший 37 экспериментальных исследований, не выявил значимой общей разницы в понимании прочитанного между экраном и бумагой. Результат зависел от особенностей читателя, текста и условий чтения. [1]</p><div class="example"><strong>Пример.</strong> Если ученику нужно найти в электронном учебнике определение фотосинтеза, поиск по слову сэкономит время. Но если ему нужно внимательно прочитать большой параграф, связать причины и последствия и запомнить объяснение, бумажная книга может оказаться удобнее.</div><div class="glossary">
+<h3>Несколько научных терминов простыми словами</h3>
+<dl>
+<div><dt>Понимание прочитанного</dt><dd>Насколько хорошо читатель понял смысл текста, запомнил главное и может объяснить прочитанное.</dd></div>
+<div><dt>Метаанализ</dt><dd>Исследование, в котором учёные объединяют результаты многих отдельных работ, чтобы увидеть общую картину.</dd></div>
+<div><dt>Сетевой метаанализ</dt><dd>Более сложный вариант сравнения: он позволяет сопоставить сразу несколько способов чтения или устройств, даже если их не сравнивали напрямую в каждой отдельной работе.</dd></div>
+<div><dt>Отслеживание взгляда</dt><dd>Метод, при котором специальная камера фиксирует, куда и как долго смотрит человек во время чтения.</dd></div>
+</dl>
+</div><div class="note"><strong>Промежуточный вывод:</strong> формат влияет не только на доступ к тексту, но и на способ работы с ним. Важно учитывать задачу чтения, а не выбирать носитель только по привычке.</div></div></section>
+<section class="article-section split-section" data-chapter="02" id="focus"><div class="section-intro" data-chapter="02"><div class="eyebrow">Раздел 02 · Концентрация и цифровые отвлечения</div><h2>Что мешает сосредоточиться при чтении с экрана?</h2></div><div class="section-content"><p>Планшет или ноутбук часто объединяет учебник, браузер, мессенджеры, игры и социальные сети. Поэтому во время чтения рядом могут появляться уведомления и другие поводы переключить внимание. Сам экран не обязательно отвлекает: многое зависит от того, какие приложения открыты и как организована работа.</p><p>В докладе OECD о времени перед экраном и отвлечениях (2024) отмечается, что около трёх четвертей учащихся в странах ОЭСР проводят более часа в будний день за просмотром социальных сетей.</p><p>Почти треть школьников сообщала, что ученики в их классе отвлекаются на цифровые устройства на большинстве или каждом уроке математики. Это данные о цифровых устройствах в целом, а не доказательство того, что электронные учебники сами по себе вредны. [2]</p><p>В материалах OECD также подчёркивается, что использование цифровых устройств именно для учебных задач может быть полезным, тогда как развлекательное использование во время занятий связано с отвлечением. Поэтому перед чтением с экрана полезно выключить уведомления, закрыть лишние вкладки и открыть только нужный учебный материал. [2]</p><div class="cols">
+<div class="card paper"><h3>Бумажный учебник</h3><p>Меньше цифровых уведомлений и соблазна переключиться на другие приложения. Удобно читать длинный текст без переходов между окнами.</p></div>
+<div class="card screen"><h3>Электронный учебник</h3><p>Можно сосредоточиться, если включить режим «не беспокоить», отключить уведомления и заранее подготовить нужные материалы.</p></div>
+</div><div class="note"><strong>Практический совет:</strong> если учитесь с планшета, включите режим фокусировки, отключите всплывающие уведомления и поставьте таймер на один учебный блок.</div></div></section>
+<section class="article-section split-section" data-chapter="03" id="evidence"><div class="section-intro" data-chapter="03"><div class="eyebrow">Раздел 03 · Что говорят исследования</div><h2>Есть ли у бумаги преимущество при изучении сложного материала?</h2></div><div class="section-content"><p>Некоторые научные обзоры находят небольшое преимущество бумажного чтения, особенно когда нужно понять большой информационный текст и уловить его общую структуру. В метаанализе Delgado и соавторов (2018) бумажное чтение в среднем показывало лучшие результаты понимания, чем цифровое.</p><p>Авторы также отмечали, что эффект зависел от времени чтения и типа текста. [3]</p><p>Более поздние работы уточняют эту картину. В исследовании 2024 года с участием школьников сравнивали чтение на бумаге и экране и анализировали движения глаз.</p><p>Авторы сообщили, что чтение с экрана в их условиях сопровождалось более поверхностной обработкой текста и могло затруднять понимание. Однако результат отдельного исследования нельзя автоматически переносить на всех учеников и все устройства. [4]</p><p>С другой стороны, метаанализ 2024 года по 37 экспериментальным работам не обнаружил общей значимой разницы между форматами. Сетевой метаанализ, опубликованный в январе 2026 года и объединивший 56 исследований, показал, что бумага в среднем лучше для понимания, особенно если при цифровом чтении необходимо прокручивать текст. Когда прокрутка не требовалась, различия были небольшими и статистически ненадёжными. [1, 5]</p><div class="example"><strong>Что это означает на практике?</strong> При чтении длинного текста на телефоне приходится постоянно прокручивать страницу, и это может затруднять ориентацию в материале. На большом экране или электронной книге с удобной разбивкой на страницы этот недостаток может быть меньше.</div><div class="note"><strong>Важно:</strong> научные данные не подтверждают утверждение, что бумага автоматически «создаёт более устойчивые нейронные связи». Корректнее говорить о различиях в условиях чтения, внимании и понимании текста.</div></div></section>
+<section class="article-section split-section" data-chapter="04" id="language"><div class="section-intro" data-chapter="04"><div class="eyebrow">Раздел 04 · Практика будущего учителя</div><h2>Какой формат выбрать для изучения китайского и вьетнамского языков?</h2></div><div class="section-content"><p>При изучении иностранных языков полезны оба формата, потому что учебные задачи бывают разными. Бумажный учебник удобен для последовательного чтения диалогов, разбора грамматики, записи новых слов и выполнения упражнений от руки. Такая работа помогает не торопиться и внимательно рассматривать структуру предложения.</p><p>Электронные материалы особенно полезны для языков, где важно часто обращаться к аудио, видео, словарям и примерам произношения. При изучении китайского можно быстро находить значение иероглифа, смотреть порядок черт и слушать тоны. При изучении вьетнамского удобно прослушивать произношение слов и сравнивать звуковые различия.</p><p>Но цифровой словарь и переводчик нужно использовать осознанно: машинный перевод не всегда передаёт контекст и естественность выражения.</p><p>Например, при изучении новой темы можно сначала прочитать грамматическое объяснение в бумажном учебнике и выписать примеры. Затем открыть электронный словарь, прослушать произношение и выполнить интерактивные упражнения. В конце полезно закрыть подсказки и самостоятельно воспроизвести правило.</p><div class="note"><strong>Вывод раздела:</strong> для будущего учителя иностранных языков сочетание форматов особенно практично: бумага помогает организовать вдумчивую работу с текстом, а цифровые ресурсы дают доступ к звучащей речи и справочным материалам.</div></div></section>
+<section class="article-section feature-section" data-chapter="05" id="comparison"><div class="section-intro" data-chapter="05"><div class="eyebrow">Сводный результат</div><h2>Бумажный и электронный формат: сравнение</h2></div><div class="section-content"><div class="table-wrap"><table>
+<thead><tr><th>Критерий</th><th>Бумажный учебник</th><th>Электронный учебник</th></tr></thead>
+<tbody>
+<tr><td>Поиск нужного слова</td><td>Нужно листать страницы или пользоваться указателем</td><td>Быстрый поиск по тексту</td></tr>
+<tr><td>Чтение длинного текста</td><td>Часто удобен для последовательного чтения</td><td>Зависит от экрана, прокрутки и оформления</td></tr>
+<tr><td>Мобильность</td><td>Нужно носить книги физически</td><td>Много материалов в одном устройстве</td></tr>
+<tr><td>Заметки</td><td>Можно писать на полях и подчёркивать</td><td>Можно выделять, копировать и сохранять заметки</td></tr>
+<tr><td>Мультимедиа</td><td>Обычно только печатный текст и иллюстрации</td><td>Аудио, видео, ссылки, интерактивные задания</td></tr>
+<tr><td>Отвлечения</td><td>Нет уведомлений от приложений</td><td>Возможны уведомления и переключение между приложениями</td></tr>
+<tr><td>Доступность</td><td>Нужен сам экземпляр книги</td><td>Можно менять шрифт, контраст и использовать озвучивание</td></tr>
+</tbody></table></div><div class="scheme">
+<strong>Эффективное обучение — это выбор формата под задачу</strong>
+<div class="scheme-grid">
+<div class="scheme-item"><b>БУМАГА</b><br/>Длинное чтение<br/>Конспектирование<br/>Вдумчивый разбор</div>
+<div class="plus">+</div>
+<div class="scheme-item"><b>ЭКРАН</b><br/>Поиск и справка<br/>Аудио и видео<br/>Мобильный доступ</div>
+</div>
+<small>Авторская схема по материалам рассмотренных исследований. Это качественное сравнение, а не измерение эффективности в процентах.</small>
+</div></div></section>
+<section class="article-section conclusion-section" data-chapter="06" id="conclusion"><div class="section-intro" data-chapter="06"><div class="eyebrow">Итог исследования</div><h2>Так какой формат всё-таки эффективнее?</h2></div><div class="section-content"><p>По результатам изучения научных материалов нельзя назвать один формат лучшим для всех ситуаций. Бумажный учебник часто удобен для спокойного чтения больших и сложных текстов, а электронный — для быстрого поиска, доступа к нескольким источникам, аудио и видео. При этом результат зависит от содержания, устройства, навыков читателя и условий работы.</p><p>Я считаю, что наиболее разумный выбор — не противопоставлять бумажные и электронные учебники, а сочетать их. Для подготовки к экзамену можно читать и конспектировать сложную тему на бумаге,</p><p>а затем использовать электронные материалы, чтобы уточнить термин, посмотреть схему или пройти тест. Для китайского и вьетнамского языков особенно важно дополнять печатные упражнения аудиозаписями и словарями.</p><p class="quote">Лучший учебный формат — тот, который помогает решить конкретную учебную задачу и не мешает сосредоточиться.</p><p>Как будущий учитель я считаю важным научить учеников осознанно выбирать инструменты обучения. Не устройство само по себе делает обучение эффективным, а цель, содержание и то, насколько внимательно ученик работает с материалом.</p></div></section>
+<section class="sources article-section sources-section" data-chapter="07" id="sources"><div class="section-intro" data-chapter="07"><div class="eyebrow">Проверяемые материалы</div><h2>Источники</h2></div><div class="section-content"><ol>
+<li>Which reading comprehension is better? A meta-analysis of the effect of paper versus digital reading in recent 20 years. <i>Telematics and Informatics Reports</i>, 2024, Vol. 14, 100142. <a href="https://doi.org/10.1016/j.teler.2024.100142" rel="noopener" target="_blank">https://doi.org/10.1016/j.teler.2024.100142</a>. Дата обращения: 17.12.2026.</li>
+<li>OECD. <i>Managing screen time: How to protect and equip students against distraction.</i> PISA in Focus, No. 124, 2024. <a href="https://doi.org/10.1787/7c225af4-en" rel="noopener" target="_blank">https://doi.org/10.1787/7c225af4-en</a>. Дата обращения: 17.12.2026.</li>
+<li>Delgado, P., Vargas, C., Ackerman, R., Salmerón, L. <i>Don't throw away your printed books: A meta-analysis on the effects of reading media on reading comprehension.</i> Educational Research Review, 2018, Vol. 25, pp. 23–38. <a href="https://doi.org/10.1016/j.edurev.2018.09.003" rel="noopener" target="_blank">https://doi.org/10.1016/j.edurev.2018.09.003</a>. Дата обращения: 17.12.2026.</li>
+<li>Jensen, R. E., Roe, A., Blikstad-Balas, M. <i>The smell of paper or the shine of a screen? Students’ reading comprehension, text processing, and attitudes when reading on paper and screen.</i> Computers &amp; Education, 2024. <a href="https://doi.org/10.1016/j.compedu.2024.105107" rel="noopener" target="_blank">https://doi.org/10.1016/j.compedu.2024.105107</a>. Дата обращения: 17.12.2026.</li>
+<li>Clinton-Lisell, V., Litzinger, C. <i>Decoding digital reading: a network meta-analysis of comprehension across devices.</i> Education and Information Technologies, 2026, Vol. 31, pp. 1611–1643. Опубликовано 4 января 2026 года. <a href="https://doi.org/10.1007/s10639-025-13843-8" rel="noopener" target="_blank">https://doi.org/10.1007/s10639-025-13843-8</a>. Дата обращения: 17.12.2026.</li>
+<li>Furenes, M. I., Kucirkova, N., Bus, A. G. <i>A Comparison of Children’s Reading on Paper Versus Screen: A Meta-Analysis.</i> Review of Educational Research, 2021, Vol. 91, No. 4, pp. 483–517. <a href="https://doi.org/10.3102/0034654321998074" rel="noopener" target="_blank">https://doi.org/10.3102/0034654321998074</a>. Дата обращения: 17.12.2026.</li>
+</ol><p><small>Источники использованы для проверки общих выводов о чтении с бумаги и экрана, цифровых отвлечениях и применении технологий в обучении. Цифры и выводы относятся к указанным исследованиям и не должны переноситься на все учебные ситуации без оговорок.</small></p></div></section>
+<section class="article-section author-section" data-chapter="08" id="author"><div class="section-intro" data-chapter="08"><div class="eyebrow">Об авторе</div><h2>Кто подготовил исследование?</h2></div><div class="section-content"><div class="author"><img alt="Авторский знак Екатерины: розовый круг с чёрными каллиграфическими инициалами Е. А." class="author-mark" src="data:image/webp;base64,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"/><div><h3 style="margin:0">Стасюк Екатерина Александровна</h3><p style="margin:3px 0">Институт востоковедения · 1 курс</p><p style="margin:3px 0">Будущий учитель китайского и вьетнамского языков</p></div></div><p>Я — Стасюк Екатерина Александровна, студентка 1 курса Института востоковедения и будущий учитель китайского и вьетнамского языков.</p><p>Для меня важно не только изучать иностранные языки, но и понимать, какие учебные материалы помогают лучше усваивать знания. Я выбрала тему сравнения бумажной и электронной литературы, потому что в современном обучении используются оба формата: печатные учебники, электронные словари, аудиозаписи и интерактивные задания.</p><p>В этом исследовании я рассмотрела преимущества и ограничения каждого формата и пришла к выводу, что их лучше сочетать в зависимости от учебной задачи. Авторский знак с инициалами Е. А. предоставлен автором. Я обучаюсь на 1 курсе Института востоковедения. Контактные данные на сайте не размещаются.</p></div></section>
+<div class="footer site-footer">Учебный исследовательский веб-ресурс · Тема «Какой формат учебной литературы эффективнее — бумажный или электронный?»</div>
+</main>
+</body></html>
